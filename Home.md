@@ -12,7 +12,6 @@ In this wiki I'll be going over a few key things.  Each step listed here will li
 * [1 - Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup)
 * * [1a - Installing FMOD](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1a---installing-fmod)
 * * [1b - Extracting Audio](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1b---extracting-audio)
-* * [1c - Project Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1c---project-setup)
 
 * [2 - Editor Guide](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide)
 * * [2a - Timeline and Parameter Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2a---timeline-and-parameter-overview)
