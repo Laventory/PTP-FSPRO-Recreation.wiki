@@ -1,0 +1,55 @@
+# 2a - Timeline and Parameter Overview.
+<img width="960" height="540" alt="The Event Editor screen for FMOD Studio,  displaying the PTP-Recreation project." src="https://github.com/user-attachments/assets/09af05c8-3de1-46a2-b626-15591a15a008" />
+
+This right here?  This is the beautiful FMOD Studio Event Editor interface.  You better get used to it,  as this is the screen we'll be looking at for a while.
+
+The dock on the left is our Event Browser.  We kind of went through a quick navigation crash course in the setup guide, but to explain in short.  Events are the actual audio timelines in which FMOD plays back in-game.  In our ideal world,  we'll be making brand new folders and events to co-exist with the already existing base game ones in the "music" and "sfx" folders.
+
+Clicking at the small tabs at the top of the Event Browser dock allows us to see the Banks and Assets (our audio files).
+
+For demonstrations purpose,  we'll be looking at the `mainmenu` event that's stored inside the `music` event folder.
+
+<img width="803" height="226" alt="FMOD Studio, now opened up on the mainmenu music event, showcasing the audio file, loop region and tempo marker inside." src="https://github.com/user-attachments/assets/f3366d07-e618-4715-b653-cac4290d20d2" />
+
+This event is rather simple,  the only things inside is an audio file (mu_title),  a loop region (the big blue bar above the audio file),  and the tempo marker (the small blue tab above the loop region that reads "100 4/4").  
+
+This should be self explanatory but for posterity's sake,  the blue loop region is what determines when a song will loop,  when the audio cursor reaches the end of our loop point, it'll snap back to the beginning of the loop region.
+
+For something a little bit more complex we will now go look inside the `ruin` event that's stored inside of `music/levels/world1`.
+<img width="792" height="208" alt="FMOD Studio,  this time looking inside of Ancient Cheese's music event." src="https://github.com/user-attachments/assets/4bf84dbb-395a-4f88-8965-f4be081c5013" />
+
+This is a bit more complex,  we now have two songs queued up,  alongside a loop region, a magnet region, and a tempo marker each.  There is now also a Parameter next to our time display called "state".  It is set to "0.00" at the moment.
+
+Parameters in FMOD are practically like the connective tissue between FMOD Studio and the game's code,  the "state" parameter here for example is checked in several places,  but most notably for changing what sound is playing.  In the case of Ancient Cheese's and several other music events,  its what dictates what music should play.
+
+Watch what happens when we change the state from 0.00 to 1.00.
+
+https://github.com/user-attachments/assets/56688ead-46be-44ca-a6d2-711d0b4cfeb9
+
+We have now switched from playing "Theatrical Shenanigans" to playing "Put on a Show!".   This transition is controlled by the large red magnet regions above the loop points.  Clicking on a magnet region reveals a "Conditions" tab at the bottom where the audio fader previously was.
+<img width="607" height="232" alt="The Conditions options in FMOD Studio." src="https://github.com/user-attachments/assets/5b7e8681-61ae-48fa-baa5-f510ead31a7a" />
+
+These options control when a magnet region should activate and how they should behave.  
+* The "Mode" switches a region from either being a loop region, a magnet region or a destination region.  
+* "Offset" controls if it should begin either at the beginning of the audio or relatively to the previous audio's position. 
+* "Probability" and "Chance" affect the chance of our selected region working,  this is best used on audio files,  loop points and transition markers instead of magnet regions.
+
+* The "state" check in the middle of this window ensures that the magnet region for "Put on a Show!" will always activate when the state parameter is set to `1` by the game.  Selecting the "Inverted" button would cause it to switch to the magnet region when it's anything *but* our selected range (in this case anything not "1.00").
+
+* The "AND" / "OR" buttons affect what conditions are met,  "AND" means it has to meet *all* the conditions set in the options to activate,  "OR" means it only has to meet *ONE* of the conditions to activate.
+
+* Quantization only works if your event has its Tempo Markers properly set.  It will affect if our transition should activate when on beat with the song, through either a set amount of bars or notes.
+
+
+Now at this point you're probably wondering what the code that handles the state switching looks like, right?
+
+<img width="878" height="275" alt="A screenshot of line 40 to 57 within the obj_music create code,  viewed from Undertale Mod Tool." src="https://github.com/user-attachments/assets/ef9f42d0-0e70-4434-b4e8-6f6b4a69fb11" />
+
+It's that last line in the screenshot above.  Well it's actually the whole screenshot but the tl;dr is the last line.
+This command, `fmod_studio_event_instance_set_parameter_by_name()` takes the following parameters.
+
+`(The event you're changing the parameter in, "parameter name", state number, override seek speed?)`.   The reason why it uses `fmod_studio_event_instance_set_parameter_by_name()` instead of `fmod_studio_system_set_parameter_by_name()`,  is because the "state" parameter used here is "Local" instead of "Global".
+
+A Global parameter,  something like the `highcombo` or `character` parameter,  will affect every event playing with the parameter included at once,  while Local parameters can be set individually,   for example;
+
+The music code can be having the current event set the "state" parameter to `2`,  like in Pizzascape when you reach the Library section of the level.  Meanwhile sound effects such as the Mach Run or the Ball tumbling sounds can have their "state" parameters set to 3 or 1 at the same time.   A parameter like "highcombo" or "character" can only be set to the one value at a time.
