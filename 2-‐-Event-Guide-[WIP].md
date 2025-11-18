@@ -1,4 +1,4 @@
-# 2a - Timeline and Parameter Overview. 
+# 2a - Timeline and Parameter Overview
 <img width="960" height="540" alt="The Event Editor screen for FMOD Studio,  displaying the PTP-Recreation project." src="https://github.com/user-attachments/assets/09af05c8-3de1-46a2-b626-15591a15a008" />
 
 This right here?  This is the beautiful FMOD Studio Event Editor interface.  You better get used to it,  as this is the screen we'll be looking at for a while.
@@ -52,4 +52,47 @@ This command, `fmod_studio_event_instance_set_parameter_by_name()` takes the fol
 
 A Global parameter,  something like the `highcombo` or `character` parameter,  will affect every event playing with the parameter included at once,  while Local parameters can be set individually,   for example;
 
-The music code can be having the current event set the "state" parameter to `2`,  like in Pizzascape when you reach the Library section of the level.  Meanwhile sound effects such as the Mach Run or the Ball tumbling sounds can have their "state" parameters set to 3 or 1 at the same time.   A parameter like "highcombo" or "character" can only be set to the one value at a time.
+The music code can be having the current event set the "state" parameter to `2`,  like in Pizzascape when you reach the Library section of the level.  Meanwhile sound effects such as the Mach Run or the Ball tumbling sounds can have their "state" parameters set to 3 or 1 at the same time.   A global parameter like "highcombo" or "character" can only be set to the one value at a time.
+
+for an example of a global parameter,  we're going to look at an event that uses the "highcombo" check,  `world1/entry` specifically.
+
+<img width="1406" height="418" alt="image" src="https://github.com/user-attachments/assets/a2237127-6aef-47f8-b6b2-cb1320cb9733" />
+
+You can see here,  unlike the magnet regions used in something like Ancient Cheese's event,  Archaic Entryway instead has these two green striped regions and empty white regions underneath them.   These are transition regions,  they work similarly to magnet regions,  but instead of always magnetizing to where the magnet region starts and ends when their conditions are met,  transition regions will instead activate only when you get to them,  which allows Archaic Entryway to change which section of the song it plays when you get a high combo.
+
+There's also a similar marker at the end of the "High Combo" section,  that is a transition marker,  it works the same as a region but only as a singular point instead of a whole region.
+
+Transition regions can be set to point towards multiple things.  Loop regions, magnet regions, destination markers, and in this events main case, destination regions.   You can create all of these by right clicking,  but you can also turn loop and magnet regions into destination regions by setting their mode to "None"
+
+<img width="634" height="716" alt="image" src="https://github.com/user-attachments/assets/d11e4070-d854-4f67-b16e-3ef9ee6f4c95" />
+
+Finally, before we move on to the Mixer,  here is a demonstration of the highcombo parameter in action.
+
+https://github.com/user-attachments/assets/cb9ef4ca-dea0-40bb-bbb6-0fb566e79b9a
+
+***
+
+# 2b - Mixer Overview
+<img width="960" height="540" alt="The Mixer window of FMOD Studio." src="https://github.com/user-attachments/assets/84cdc635-f128-4694-9f93-0ee63738456c" />
+
+
+This horrifying looking bastard is the mixer,   it scares me sometimes but it's really pretty simple to understand.
+
+Firstly,  where our event browser was once standing is now our Routing.  Routing in this case is how the events in the event editor are parsed through the mixer,  we have a few groups I will now have to explain.
+* `Master Bus` -- This is the Master,  every group below is ran through this.   any group that is inside a group will also apply the containing group's effects.
+
+* * `/Music`  --  The main catch-all group for any music events,  the only song this group contains by itself is `music/pause`.  Controlled by the "musicvol" parameter.
+
+* * * `/Pausable`  --  Controlled by the parameters "dynamicmuvol" and "pizzafaceattuation"
+
+* * * * `/(Inverse)JohnFade`  --  These groups contain the main non-level songs (JohnFade) and the Pillar John ambience (InverseJohnFade).  The audio of these two groups is controlled by the "pillarfade" parameter,  fading Meatophobia in and out depending on if Pillar John is on screen.  The "pillarfade" parameter has a seek speed,  which means when it's set to 0 or 1,  instead of setting immediately, it'll slowly raise from one number to the other.
+
+* * * * * `/stuff that can be pitch shifted`  --  This contains all the level music events,  this group is ironically not used for pitchshifting,  but instead controls the muffle effect heard when entering PizzaMarts thanks to the parameter "inmart".
+
+* * `/SFX`  --  The main catch-all group for any sound events,  the only sounds in this group by themselves are the pause menu sound effects.  Controlled by the "sfxvol" parameter.
+
+* * * `/Pausable`  --  Once more containing two more groups,  but also includes the singular sound of Pizzaface's laugh.
+
+* * * * `/(Inverse)PizzafaceFade`  --  Just like the JohnFade groups,  this one contains all the normal sound effects (PizzafaceFade) and Pizzaface's moving sounds (InversePizzafaceFace).   Controlled by the "pizzafaceattuation" parameter,  this parameter will apply a slight muffle effect on the sound effects and lower the volume of the `Music` group.
+
+Ideally you should not have to touch anything relating to the mixing itself outside of routing new events made without using the Event Defaults I already setup in the `--DEFAULTS` folder
