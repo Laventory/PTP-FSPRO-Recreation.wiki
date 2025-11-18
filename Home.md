@@ -18,7 +18,7 @@ In this wiki I'll be going over a few key things.  Each step listed here will li
 * * [2a - Timeline and Parameter Overview]()
 * * [2b - Mixer Overview]()
 
-* 3 - Building and Loading Custom Banks
+* 3 - Creating, Building and Loading Custom Banks
 * * 3a - Creating Custom Events
 * * 3b - Building the Banks
 * * 3c - Enabling Live Update
