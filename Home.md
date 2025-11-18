@@ -9,17 +9,18 @@ In order to use the project, you'll need the following three applications downlo
 # Glossary
 In this wiki I'll be going over a few key things.  Each step listed here will link to its page,  or use the navigation tabs on the right instead.
 
-[1 - Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup)
-* [1a - Installing FMOD](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1a---installing-fmod)
-* [1b - Extracting Audio](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1b---extracting-audio)
-* [1c - Project Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1c---project-setup)
+* [1 - Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup)
+* * [1a - Installing FMOD](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1a---installing-fmod)
+* * [1b - Extracting Audio](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1b---extracting-audio)
+* * [1c - Project Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1c---project-setup)
 
-2 - Event Guide
-* 2a - Timeline and Parameter overview
-* 2a - Adding Custom Events
+* [2 - Editor Guide](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Event-Guide)
+* * [2a - Timeline and Parameter Overview]()
+* * [2b - Mixer Overview]()
 
-3 - Building and Loading Custom Banks
-* 3a - Building the banks
-* 3b - Enabling Live Update
+* 3 - Building and Loading Custom Banks
+* * 3a - Creating Custom Events
+* * 3b - Building the Banks
+* * 3c - Enabling Live Update
 
-4 - Oddities within the Original Banks
+* 4 - Oddities within the Original Banks
