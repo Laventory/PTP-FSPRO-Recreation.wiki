@@ -1,4 +1,4 @@
-# 2a - Timeline and Parameter Overview.
+# 2a - Timeline and Parameter Overview. 
 <img width="960" height="540" alt="The Event Editor screen for FMOD Studio,  displaying the PTP-Recreation project." src="https://github.com/user-attachments/assets/09af05c8-3de1-46a2-b626-15591a15a008" />
 
 This right here?  This is the beautiful FMOD Studio Event Editor interface.  You better get used to it,  as this is the screen we'll be looking at for a while.
