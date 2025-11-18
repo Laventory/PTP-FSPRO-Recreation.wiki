@@ -16,6 +16,7 @@ This event is rather simple,  the only things inside is an audio file (mu_title)
 This should be self explanatory but for posterity's sake,  the blue loop region is what determines when a song will loop,  when the audio cursor reaches the end of our loop point, it'll snap back to the beginning of the loop region.
 
 For something a little bit more complex we will now go look inside the `ruin` event that's stored inside of `music/levels/world1`.
+
 <img width="792" height="208" alt="FMOD Studio,  this time looking inside of Ancient Cheese's music event." src="https://github.com/user-attachments/assets/4bf84dbb-395a-4f88-8965-f4be081c5013" />
 
 This is a bit more complex,  we now have two songs queued up,  alongside a loop region, a magnet region, and a tempo marker each.  There is now also a Parameter next to our time display called "state".  It is set to "0.00" at the moment.
@@ -27,6 +28,7 @@ Watch what happens when we change the state from 0.00 to 1.00.
 https://github.com/user-attachments/assets/56688ead-46be-44ca-a6d2-711d0b4cfeb9
 
 We have now switched from playing "Theatrical Shenanigans" to playing "Put on a Show!".   This transition is controlled by the large red magnet regions above the loop points.  Clicking on a magnet region reveals a "Conditions" tab at the bottom where the audio fader previously was.
+
 <img width="607" height="232" alt="The Conditions options in FMOD Studio." src="https://github.com/user-attachments/assets/5b7e8681-61ae-48fa-baa5-f510ead31a7a" />
 
 These options control when a magnet region should activate and how they should behave.  
