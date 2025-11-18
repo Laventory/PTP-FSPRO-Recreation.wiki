@@ -14,9 +14,9 @@ In this wiki I'll be going over a few key things.  Each step listed here will li
 * * [1b - Extracting Audio](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1b---extracting-audio)
 * * [1c - Project Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1c---project-setup)
 
-* [2 - Editor Guide](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Event-Guide)
-* * [2a - Timeline and Parameter Overview]()
-* * [2b - Mixer Overview]()
+* [2 - Editor Guide](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide)
+* * [2a - Timeline and Parameter Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2a---timeline-and-parameter-overview)
+* * [2b - Mixer Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2b---mixer-overview)
 
 * 3 - Creating, Building and Loading Custom Banks
 * * 3a - Creating Custom Events
