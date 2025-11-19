@@ -231,7 +231,7 @@ We're now going to return to our data.win,  this time we're searching for the `o
 <img width="713" height="69" alt="image" src="https://github.com/user-attachments/assets/75904b47-9b79-4359-8465-bda3396fd6c1" />
 
 ***
-# 3c - Building the Banks
+# 3c - Building and Loading the Banks
 
 We are finally out of the gutter that is making new events for the tutorial,  we can now finally do a check up and ensure everything is in place to build our banks!
 
