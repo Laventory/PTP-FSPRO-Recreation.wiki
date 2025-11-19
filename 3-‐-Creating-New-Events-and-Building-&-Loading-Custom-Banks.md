@@ -76,6 +76,12 @@ https://github.com/user-attachments/assets/dd5fe9f9-b87c-480b-9b2d-308783bcccf6
 
 With this,  our music is now presentable.   Now I should mention,  all this hubbub with tempo markers and being on beat is somewhat optional,  you can always just eyeball loop points for your songs.   I personally recommend doing all this though,  as it'll make a better listening experience.
 
+To implement this song in-game,  we shall open up the data.win and edit the `obj_music` create code,  specifically changing the path string that refers to the original mainmenu event to instead refer to our custom one.
+
+If you right click on an event in the event browser,  the context menu has an option called "Copy Path to Clipboard".  This is self explanatory,  it gives us the following string `event:/--EXAMPLE/music/mainmenu`
+
+<img width="739" height="25" alt="image" src="https://github.com/user-attachments/assets/38f2b66a-72eb-4481-9107-2c9f246460bc" />
+
 ***
 ## 3b.B - Level Music
 
@@ -110,10 +116,6 @@ Having now opened the data.win in UNDERTALE Mod Tool,  we're going to navigate o
 <img width="877" height="314" alt="image" src="https://github.com/user-attachments/assets/3e9d1b45-7b4c-42bd-ac13-bf294de7ddc7" />
 
 Thankfully,  we can just cross reference what the other levels in here are doing.
-
-First off we're going to replace the path (the string that points to `world1/dungeon` right after dungeon_1 is declared.) to the original event with our custom one. 
-
-If you right click on an event in the event browser,  the context menu has an option called "Copy Path to Clipboard".  This is self explanatory,  it gives us the following string `event:/--EXAMPLE/music/level`
 
 basically what we're doing here is appending a function that checks the room and sets a variable depending on the room you're in.
 
@@ -162,6 +164,10 @@ The higher up a region in the Logic Track is,  the more priority you're giving i
 
 https://github.com/user-attachments/assets/a0908617-ad6f-4332-bc3a-dd80030f5baf
 
+Just like the previous songs,  implementing this is as simple as replacing the string referring to the original track with our one.
+
+<img width="647" height="32" alt="image" src="https://github.com/user-attachments/assets/c625cb4f-d7dc-4f2f-a642-b58d36c004c1" />
+
 ***
 ## 3b.D - Sound Effects
 
@@ -194,6 +200,16 @@ We're going to have to bring the fader down quite a bit,  a good -8db will work,
 
 https://github.com/user-attachments/assets/972c1840-61ca-452f-97e1-3073f17a4749
 
+In order to make this sound effect play in-game,  we're going to have to do a little tinkering.
+
+Open the data.win again and navigate to the `obj_pillarjohn` Destroy code.
+
+<img width="1128" height="88" alt="image" src="https://github.com/user-attachments/assets/c7fd94ca-bd86-43d0-8f46-913cff32400a" />
+
+As you can see,  the already existing code plays the "punched" sound effect.  We're going to add a new line here and use the `event_play_oneshot()` function.
+
+<img width="1141" height="78" alt="image" src="https://github.com/user-attachments/assets/bdd13ab9-f2b4-46ae-89f7-9682d8604167" />
+
 Wonderful!  Now lets move onto our 3D sound effect.
 
 We're going to be putting together a rather silly sounding Mach run sound.
@@ -209,6 +225,11 @@ Within this event,  we'll be making use of alot of magnet regions,  five in tota
 https://github.com/user-attachments/assets/1339f134-d4c1-4147-adf8-ec4f01fdb945
 
 Isn't it beautiful.
+
+We're now going to return to our data.win,  this time we're searching for the `obj_player` create code.  This is where almost all of the player related sounds are established,  which includes our desired mach sound effect.   We're going to be editing line 198 here to refer to our new sound effect.
+
+<img width="713" height="69" alt="image" src="https://github.com/user-attachments/assets/75904b47-9b79-4359-8465-bda3396fd6c1" />
+
 ***
 # 3c - Building the Banks
 
@@ -225,3 +246,58 @@ Now before we build our banks,  we're going to check our Preferences under "Edit
 <img width="307" height="465" alt="image" src="https://github.com/user-attachments/assets/4afb5da9-0a76-403b-8a88-1f723eded9e5" />
 
 Ensure that the "Build" tab inside our Preferences looks like this,  the main thing to highlight is "Build banks to folders mirroring the banks browser hierarchy".
+
+<img width="745" height="596" alt="image" src="https://github.com/user-attachments/assets/4cd1ed40-f517-4182-88ce-2c90aff91489" />
+
+Now that we have all of this checked,  we can now build our banks.   We can build our banks by either pressing F7 or highlighting the banks you want to build and using the right click context menu to build them.
+
+<img width="389" height="329" alt="image" src="https://github.com/user-attachments/assets/b7bc6210-a87a-41b0-b9b8-a8016cc3d024" />
+
+Right click the banks we just built once more and this time select "Open in Explorer"
+
+<img width="301" height="57" alt="image" src="https://github.com/user-attachments/assets/b2b1c4e9-4028-46a1-9206-6b2bfb5167d6" />
+
+We should now be able to see our `Build\Desktop` folder inside the Repository.  You'll see the four main banks and a folder (which in our case is called EX).
+
+<img width="466" height="237" alt="image" src="https://github.com/user-attachments/assets/f72617dc-86d5-43a1-94c8-8a02e8fd16e9" />
+
+Copy the EX Folder and bring it over to your '19 Plus's Audio folder
+
+<img width="497" height="257" alt="image" src="https://github.com/user-attachments/assets/0762185e-332a-48db-9cc2-b2581181aa0f" />
+
+We are now going to return to our data.win.  Inside here,  we're going to go to the `obj_fmod` create code.  In here we'll see an array called "banks".
+
+<img width="1149" height="67" alt="image" src="https://github.com/user-attachments/assets/cf9ddac3-438b-425e-92bc-59fb6195afb0" />
+
+I'm going to write out an unfurled Array for easy access here
+```
+var banks = 
+[   
+    "Data/Audio/Master.strings.bank", 
+    "Data/Audio/Master.bank", 
+    "Data/Audio/Music.bank", 
+    "Data/Audio/SFX.bank"
+];
+```
+Now,  I'm going to point out the `var i = array_length(banks) - 1;`
+
+The `- 1` here is causing these banks to get loaded in reverse,  which means that unlike how you'd load your banks in normal Pizza Tower,  we're going to have to list our modded banks at the top of this list instead of at the bottom.
+
+That means that adding our modded banks to the array is going to look like this
+
+<img width="466" height="225" alt="image" src="https://github.com/user-attachments/assets/92120af2-5d68-4451-9fd3-a9cc77f544f6" />
+
+With this one there is but one more thing left to adjust here.  We're going to re-enable Live Update.
+
+<img width="495" height="150" alt="image" src="https://github.com/user-attachments/assets/d15d36b6-c664-4ae3-b440-4d8101ab7cc3" />
+
+At the top of the obj_fmod create code,  is two flags being defined as `UnknownEnum.Value_0`.
+These dictate what extra bells and whistles are enabled with FMOD when the game is running.  Thankfully we won't have to add much,  all we have to do is edit the enum at the bottom of the code.
+
+<img width="236" height="130" alt="image" src="https://github.com/user-attachments/assets/ba623bfe-cb6e-4e0b-ae32-f1a84c8877eb" />
+
+Simply add a comma and `Value_1` after it,  and then return to the top and change both flags to be `UnknownEnum.Value_1`.
+
+With this,  we can now edit sound effects in real time.
+***
+
