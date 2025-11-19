@@ -134,7 +134,7 @@ Escape music in this mod uses two local parameters,  "state",  which controls wh
 
 For example,  this is what It's Pizza Time looks like in the original events.
 
-<img width="1263" height="410" alt="image" src="https://github.com/user-attachments/assets/b861c32d-c423-4fc0-a394-6d7e4040af3d" />
+<img width="947" height="308" alt="image" src="https://github.com/user-attachments/assets/b861c32d-c423-4fc0-a394-6d7e4040af3d" />
 
 As you can see,  It's Pizza Time is a rather complex song,  it contains several tempo changes and a pinch section at the end.  The song loops on beats 32 and 116.
 
@@ -184,7 +184,7 @@ First we'll cover our 2D Action.   We're naming this event "pillarimpact".
 
 In '19 Plus,  not every sound made the cut for the FMOD Project,  this includes the sound that plays when you break Pillar John to initiate Pizza Time in the original game.  So we're going to be re-implementing the sound effect.
 
-<img width="1081" height="774" alt="image" src="https://github.com/user-attachments/assets/116a4f8a-8d84-46cc-896d-55c2cbef6f87" />
+<img width="865" height="619" alt="image" src="https://github.com/user-attachments/assets/116a4f8a-8d84-46cc-896d-55c2cbef6f87" />
 
 This is about all it takes really,  putting your singular sound effect on a sheet should just be fine.
 
@@ -192,7 +192,7 @@ We're gonna fancy it up a little bit though.  On the bottom dock where it says "
 
 We're going to apply a delay and a good ol' meaty reverb to it.
 
-<img width="997" height="193" alt="image" src="https://github.com/user-attachments/assets/94ab3a7d-8488-40cd-bfba-ee3f6fdc97c8" />
+<img width="665" height="129" alt="image" src="https://github.com/user-attachments/assets/94ab3a7d-8488-40cd-bfba-ee3f6fdc97c8" />
 
 It's after getting rather loud now though,  right?  You can tell by the "Out" monitor,  it's peaking above the amber shades and going straight into the reds.  This won't do us any good as in-game it'll end up deafening us.
 
@@ -216,7 +216,7 @@ We're going to be putting together a rather silly sounding Mach run sound.
 
 We shall create a new event using the "3D Timeline" default,  name it `machrun` and then assign it into the EX-SFX Bank.
 
-<img width="1421" height="1010" alt="image" src="https://github.com/user-attachments/assets/32cc0ebd-d822-42ae-aaf9-401f674f24b9" />
+<img width="720" height="515" alt="image" src="https://github.com/user-attachments/assets/32cc0ebd-d822-42ae-aaf9-401f674f24b9" />
 
 Unlike our 2D SFX event,  3D events contain an effect called the Spatializer,  this is what enables the effect to be directionally panned and faded.  If we apply any new effects,  we're going to make sure they get moved to the left of the Spatializer.
 
