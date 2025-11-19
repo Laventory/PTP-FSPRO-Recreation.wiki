@@ -1,0 +1,227 @@
+# 3a - Project Setup
+
+Now before we go around creating new events willy-nilly,  we're going to do some basic setup for our own events.
+
+* Firstly we're going to navigate to the Banks tab of the Event Drawer.   Once inside,  we'll be right clicking and selecting "New Folder".  Name the folder after your mod,  in the case of this guide we'll be calling it "EX".
+<img width="303" height="256" alt="An image of the aforementioned `Banks` tab,  inside is an empty folder called `EX` and three banks labelled `Master`, `Music` and `SFX`." src="https://github.com/user-attachments/assets/27cb9c21-a0ca-418a-a399-5f1407d044d1" />
+
+* Right click again once more and click "New Bank" to create some Banks.  These are the "physical" files that FMOD uses to load and playback audio.   We're going to be creating three and naming them the same as the three outside this folder but with "EX-" appended to them.
+<img width="296" height="249" alt="A picture of the EX folder in the Banks tab.  There is three banks now sitting inside called `EX-Master`, `EX-Music` and `EX-SFX`." src="https://github.com/user-attachments/assets/65868604-2379-445e-be21-183bb7415634" />
+
+* Right click on our newly created "EX-Master" bank and click the button in the context menu called "Mark as Master Bank".  Our "Master Bank" is what does the heavy lifting of important data within the project,  such as mixer data or what parameters are in the project.
+<img width="302" height="242" alt="The `EX-Master` bank being right clicked on,  the context menu has appeared and the option `Mark as Master Bank` is highlighted." src="https://github.com/user-attachments/assets/30493459-c669-4104-a9a9-7cdf980262eb" />
+
+* Now that we have our Example banks set-up,  we're going to go back to the "Events" tab and create some new folders.  For the purpose of this mod I'm going to be labeling this folder "--EXAMPLE".  Inside the folder I'll be having two more sub-folders called "music" and "sfx".  This will be where we put our new events made for mod.
+> You can also skip out on having a master folder like the "--EXAMPLE" one and just call the music and sfx folders something unique like "example-music" and "example-sfx" or "exmu" and "exsfx".  Whatever YOU the mod developer find easier to work with *as long as it's divorced from the original music and sfx folders*.
+<img width="299" height="247" alt="Our newly created folders, `--EXAMPLE` and its sub-directories `music` and `sfx`" src="https://github.com/user-attachments/assets/f40ed90d-1464-414a-b6b9-cd39cb5d1850" />
+
+***
+
+# 3b - Creating Events
+
+Now you may have already noticed a folder called "--DEFAULTS" in our event browser,  this is where all the custom Event Defaults I made have been stored.
+
+When you create a new event, right click on your folder and choose "Event Defaults".  You'll see a selection of about 11 events here,  ignore the first four.   The first four here are FMOD's built-in defaults,  and will not be helpful.
+
+Instead,  choose from the seven underneath those four.   These events are curated to already be linked to the project's Mixer that we went over on the last page.
+
+<img width="505" height="297" alt="The Event Defaults options in our context menu,  a red box with the word `DON'T` is circling the top four,  meanwhile a green box with the words `USE THESE INSTEAD` are circling the seven options underneath the red box." src="https://github.com/user-attachments/assets/06f3befa-f8dd-467f-b0ca-8b544c403653" />
+
+For the sake of our tutorial,  I'll be creating a total of five events,  three music events and two SFX events.  We're going to begin by right clicking on our custom music folder and choosing "Music Timeline" from our Event Defaults.   This event will be custom replacement music for the main menu.
+
+<img width="403" height="306" alt="Creating a new event using the `Music Timeline` Event Default." src="https://github.com/user-attachments/assets/345d037c-6d67-413a-b9e6-b0109ec659ce" />
+<img width="1271" height="268" alt="Our newly created and unassigned `mainmenu` event." src="https://github.com/user-attachments/assets/af4be1d1-15ea-470f-8aec-45760f2da2cd" />
+
+Before we go editing this event, you may have noticed that the event has the word `#unassigned` next to it.  This is because newly created events won't be assigned to any banks. You can fix this by right clicking on the event and choosing "Assign to bank".  It's very important to assign your events,  especially to the correct banks,  otherwise you'll end up with events that don't work.   In the case of this event,  we're assigning it to our "EX-Music" bank.
+
+<img width="816" height="276" alt="image" src="https://github.com/user-attachments/assets/56bcc290-00c9-4ff1-aacb-4754bcf49b24" />
+
+Now it's time to start importing our audio.  Click on the Assets tab, and create a new folder,  I'd recommend naming it similarly to our Bank and Event folders.   You can organize them the same,  the most we need to really worry about right now is dragging our audio files in.   I'm going to be working with some of the Kirby Air Ride soundtrack for our tutorial. 
+
+***
+## 3b.A - Loop Regions and Tempo Markers
+<img width="1172" height="280" alt="Our mainmenu event,  an audio file called Menu is sitting it." src="https://github.com/user-attachments/assets/069f65b1-23eb-45d9-9b9e-dd8794f0e461" />
+
+Looks rather barren at the moment right?  Plus the bleedin' thing doesn't even loop!  We're going to fix this by introducing a loop region.
+
+Right click on the "Logic Tracks" section above our audio file and select "Add Loop Region".  We're going to stretch it out to cover the audio track.
+
+https://github.com/user-attachments/assets/d41ed531-8b6d-404e-955b-1c0d3205e658
+
+It's looping now,  but our loop choice is rather sloppy at the moment.  How shall we go about figuring out the best loop point?
+
+This is where I introduce the Tempo Marker.  A tempo marker is used for setting the current BPM and time signature,  this sounds rather advanced but it can really just be more tedious than anything.   When using tempo markers correctly,  you'll be able to snap your loop regions to the bars and beat.
+
+Right click on the Logic Tracks and make sure your loop point is out of the way,  from the context menu,  click "Add Tempo Marker".
+
+In the case of our custom song,  the Menu music from Kirby Air Ride,  we're going to have to displace our tempo marker off by a small bit to account for when the beat actually starts.
+
+<img width="1029" height="354" alt="image" src="https://github.com/user-attachments/assets/467a48d9-04ea-4aa9-a576-c822d3d50e8e" />
+
+Now that we have our tempo marker in the right spot,  it's time to figure out the BPM.   This can be kind of tricky sometimes but my best advice is to use a BPM Tap tool,  I recommend using [this web based one from All8](https://www.all8.com/tools/bpm.htm).  All you have to do is tap along to the beat of the song to figure out the BPM.   In our case the BPM for this song is 150 in 4/4.
+
+Double clicking on a tempo marker allows you to edit the BPM and Time Signature.  You must always declare a time signature.
+
+<img width="118" height="224" alt="image" src="https://github.com/user-attachments/assets/9d8ebfbf-0584-4e97-8136-046d7395f781" />
+
+Now that we have a tempo marker set,  on our timer display,  click on "BEATS" if it's set to "TIME".  This will show us the bars on the timeline instead of relying on timestamps.
+
+https://github.com/user-attachments/assets/96c9f29b-460e-4313-881e-b14633690313
+
+As you can see and hear,  our BPM is timed with the drumbeat in the song.
+
+Now that we've got our tempo marker set up,  we can finally set our loop region to correctly be on beat with the song,  this way it'll sound as natural as possible.  In our case,  our loop region at beat 5 and ends at 29.
+
+https://github.com/user-attachments/assets/dd5fe9f9-b87c-480b-9b2d-308783bcccf6
+
+With this,  our music is now presentable.   Now I should mention,  all this hubbub with tempo markers and being on beat is somewhat optional,  you can always just eyeball loop points for your songs.   I personally recommend doing all this though,  as it'll make a better listening experience.
+
+***
+## 3b.B - Level Music
+
+Alright then,  this time we're now going to make some custom level music.   For this example I'm going to be creating an event using the "Music Level Timeline" Event Default.
+
+You may be wondering,  "Why do we have a separate default for level music?".   As I went over in the [Mixer Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2b---mixer-overview),  level music is stored in a separate group bus in this project,  this group allows level music to get affected by the Pizzamart's muffle effect.
+
+Now,  I'm not going to go over all the steps we did in the last section again,  but just now that *this* is what our event is looking like right now.
+
+<img width="1056" height="383" alt="image" src="https://github.com/user-attachments/assets/42b66765-c833-4d5b-ab01-32098567b1b2" />
+
+Since this is level music,  I want to get a bit snazzy with it.   I'm going to apply a looping intro that disables after you leave the first room.
+
+We're going to create a new loop region right before the main one.  The one we're making is a rather small one that'll loop the beginning drum beat of the song.
+
+https://github.com/user-attachments/assets/f0293961-1e0b-4d8f-a85f-578fcf5a2e87
+
+Now that we have our intro loop,  we're going to give this loop region some conditions.  Specifically we're going to giving it the state condition set to 0.00.   Meaning that if the state goes above 0.00,  the loop region will stop and it'll allow the song to begin.
+
+<img width="603" height="251" alt="image" src="https://github.com/user-attachments/assets/6ba4af45-75c2-40ca-a3fa-187b9b8c0be5" />
+
+And here is how this is sounding in our editor now.
+
+https://github.com/user-attachments/assets/219e7b32-3ab5-4da4-9cb1-93d73154004d
+
+Wonderful,  isn't it?
+
+Now all that's left is the matter of making it play in-game.   For the sake of our tutorial I'm going be to hijacking Bloodsauce Dungeon's music code and giving it state functionality,  as I have not prepared a custom level beforehand.
+
+Having now opened the data.win in UNDERTALE Mod Tool,  we're going to navigate our way to the obj_music create code.  In here we can see how every level has its music set up,  in the case of Bloodsauce Dungeon,  you can see that there is no room state function declared.
+
+<img width="877" height="314" alt="image" src="https://github.com/user-attachments/assets/3e9d1b45-7b4c-42bd-ac13-bf294de7ddc7" />
+
+Thankfully,  we can just cross reference what the other levels in here are doing.
+
+First off we're going to replace the path (the string that points to `world1/dungeon` right after dungeon_1 is declared.) to the original event with our custom one. 
+
+If you right click on an event in the event browser,  the context menu has an option called "Copy Path to Clipboard".  This is self explanatory,  it gives us the following string `event:/--EXAMPLE/music/level`
+
+basically what we're doing here is appending a function that checks the room and sets a variable depending on the room you're in.
+
+In our case we're setting the local `s` variable to 0 if you're in dungeon_1,  and setting it to 1 when you leave the room.   This will allow our music to work as intended.
+
+In the end,  this is what our newly added code looks like.
+
+<img width="901" height="269" alt="image" src="https://github.com/user-attachments/assets/ee2762bc-32f0-475b-a88b-72b7914796c1" />
+
+***
+## 3b.C - Escape Music
+
+It's mostly the same principles as before but with some extra steps taken.
+
+Escape music in this mod uses two local parameters,  "state",  which controls whether you're in the escape or Lap 2,  and "escapestate",  which does nothing more than set the music to the pinch section when the escape timer hits 1:00 remaining.
+
+For example,  this is what It's Pizza Time looks like in the original events.
+
+<img width="1263" height="410" alt="image" src="https://github.com/user-attachments/assets/b861c32d-c423-4fc0-a394-6d7e4040af3d" />
+
+As you can see,  It's Pizza Time is a rather complex song,  it contains several tempo changes and a pinch section at the end.  The song loops on beats 32 and 116.
+
+When the "escapestate" parameter is set to 1 (Pinch) and the "state" parameter is still 0,  the first magnet region activates.
+
+Unlike normal Pizza Tower where the main escape song stops completely when you run out of time,  '19 Plus instead loops the clock ticking at the end until you either leave the stage (through either getting caught by the cracked out mess of pixels or by making it to the exit gate) or enter Lap 2.
+
+When you enter Lap 2,  the "state" parameter gets set to 1,  this activates our second magnet region and brings us to The Death That I Deservioli,  I don't think this song is meant to loop but due to how magnet regions work it loops regardless.  
+
+To create a custom escape theme,  we're going to once more create a new event with the "Music Timeline" default.  The escape music is technically not counted as level music and is thusly not affected by the Pizzamart muffle.
+
+I have personally chosen out three different songs for this,  one for the main section,  one for the pinch and a final one for Lap 2.  Here's how we're looking so far.
+
+<img width="1057" height="296" alt="image" src="https://github.com/user-attachments/assets/97fb9160-98b1-4b97-bbdf-5709da9b87c3" />
+
+Now I'm going to set my event up a bit differently instead of using the two magnet regions.  Instead I'm going to make use of a transition region for the pinch music.  This'll make it easier on me when setting up as I won't have to apply more than one parameter to the transition region,  only needing it to check for "escapestate" being to 1 instead of both that and "state" being 0.
+
+<img width="702" height="244" alt="image" src="https://github.com/user-attachments/assets/73b4964a-4aa9-4685-9bae-c66468a2916c" />
+
+As you can see here,  we're using a destination marker so we still getting the beginning part of the Pinch section's music,  instead of targeting the loop region only.
+
+We're going to keep the Lap 2 magnet region as it's not really to bothersome.  Although make sure that if you're giving the Lap 2 music a loop point like I have,  ensure that the magnet region doesn't overwrite your loop region. 
+
+https://github.com/user-attachments/assets/a2f3769c-76ca-41ee-83ca-ac80c4833f08
+
+The higher up a region in the Logic Track is,  the more priority you're giving it.  So as a result, if your magnet region ends at the same point as your loop region,  it'll overwrite your loop and restart the magnet region.  You can combat this by giving the loop region higher priority,  or by extending out how long the magnet region ends at.
+
+https://github.com/user-attachments/assets/a0908617-ad6f-4332-bc3a-dd80030f5baf
+
+***
+## 3b.D - Sound Effects
+
+Alright lets spice it up a little bit,  we're going to create two new sound effects.  One 2D and one 3D.
+
+What's the difference?  A 2D sound effect will have its volume stay the same regardless of where it's spawned from,  a 3D sound effect on the other hand abides by positional audio.  3D sound effects will be made quieter the further away the source of the sound goes from the center of the camera,  they're also panned from the direction the sound was made, to give the impression of a 3D space.
+
+We're going to use a 2D Action default and a 3D Timeline default.  Unlike our previous events,  we're going to be assigning these to the EX-SFX bank,  to keep things tidy.
+
+First we'll cover our 2D Action.   We're naming this event "pillarimpact".
+
+<img width="296" height="70" alt="image" src="https://github.com/user-attachments/assets/0a16ecc8-d86f-412e-a3e2-4e88a592d285" />
+
+
+In '19 Plus,  not every sound made the cut for the FMOD Project,  this includes the sound that plays when you break Pillar John to initiate Pizza Time in the original game.  So we're going to be re-implementing the sound effect.
+
+<img width="1081" height="774" alt="image" src="https://github.com/user-attachments/assets/116a4f8a-8d84-46cc-896d-55c2cbef6f87" />
+
+This is about all it takes really,  putting your singular sound effect on a sheet should just be fine.
+
+We're gonna fancy it up a little bit though.  On the bottom dock where it says "Master Track",  you can right click to apply fader effects.  These range from pitch shifting to reverb to EQ.
+
+We're going to apply a delay and a good ol' meaty reverb to it.
+
+<img width="997" height="193" alt="image" src="https://github.com/user-attachments/assets/94ab3a7d-8488-40cd-bfba-ee3f6fdc97c8" />
+
+It's after getting rather loud now though,  right?  You can tell by the "Out" monitor,  it's peaking above the amber shades and going straight into the reds.  This won't do us any good as in-game it'll end up deafening us.
+
+We're going to have to bring the fader down quite a bit,  a good -8db will work,   This is what we got.
+
+https://github.com/user-attachments/assets/972c1840-61ca-452f-97e1-3073f17a4749
+
+Wonderful!  Now lets move onto our 3D sound effect.
+
+We're going to be putting together a rather silly sounding Mach run sound.
+
+We shall create a new event using the "3D Timeline" default,  name it `machrun` and then assign it into the EX-SFX Bank.
+
+<img width="1421" height="1010" alt="image" src="https://github.com/user-attachments/assets/32cc0ebd-d822-42ae-aaf9-401f674f24b9" />
+
+Unlike our 2D SFX event,  3D events contain an effect called the Spatializer,  this is what enables the effect to be directionally panned and faded.  If we apply any new effects,  we're going to make sure they get moved to the left of the Spatializer.
+
+Within this event,  we'll be making use of alot of magnet regions,  five in total all using the "state" parameter.  Peppino's mach run sounds range from 0-4,  each number corresponding with the mach animation.
+
+https://github.com/user-attachments/assets/1339f134-d4c1-4147-adf8-ec4f01fdb945
+
+Isn't it beautiful.
+***
+# 3c - Building the Banks
+
+We are finally out of the gutter that is making new events for the tutorial,  we can now finally do a check up and ensure everything is in place to build our banks!
+
+Firstly,  we're going to go into the Banks tab in the explorer dock on our left.  You'll notice that the Banks have the dropdown arrow next to them,  open them up to check inside and make sure all our custom banks are properly assigned.
+
+<img width="301" height="362" alt="image" src="https://github.com/user-attachments/assets/fa818ba8-8e8d-40ef-b32e-550b9d11aa9a" />
+
+As you can see,  we have all our custom events we made throughout this page properly assigned,  you can also use the search bar above to search up folders,  this is a good way to make sure you haven't accidentally assigned anything to the original non-mod banks.
+
+Now before we build our banks,  we're going to check our Preferences under "Edit" on the top hotbar.
+
+<img width="307" height="465" alt="image" src="https://github.com/user-attachments/assets/4afb5da9-0a76-403b-8a88-1f723eded9e5" />
+
+Ensure that the "Build" tab inside our Preferences looks like this,  the main thing to highlight is "Build banks to folders mirroring the banks browser hierarchy".
