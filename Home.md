@@ -17,9 +17,14 @@ In this wiki I'll be going over a few key things.  Each step listed here will li
 * * [2a - Timeline and Parameter Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2a---timeline-and-parameter-overview)
 * * [2b - Mixer Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2b---mixer-overview)
 
-* 3 - Creating, Building and Loading Custom Banks
-* * 3a - Creating Custom Events
-* * 3b - Building the Banks
-* * 3c - Enabling Live Update
+* [3 - Creating, Building and Loading Custom Banks](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/3-%E2%80%90-Creating-New-Events-and-Building-&-Loading-Custom-Banks-%5BWIP%5D)
+* * 3a - Project Setup
+* * 3b - Creating Events
+* * * 3b.A - Loop Regions and Tempo Markers
+* * * 3b.B - Level Music, Referenced and Nested Events
+* * * 3b.C - Escape Music
+* * * 3b.D - Sound Effects
+* * 3c - Building and Loading Banks
+* * 3d - The Test Run
 
 * 4 - Oddities within the Original Banks
