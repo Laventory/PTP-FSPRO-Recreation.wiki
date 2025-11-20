@@ -83,33 +83,69 @@ If you right click on an event in the event browser,  the context menu has an op
 <img width="739" height="25" alt="image" src="https://github.com/user-attachments/assets/38f2b66a-72eb-4481-9107-2c9f246460bc" />
 
 ***
-## 3b.B - Level Music
+## 3b.B - Level Music, Referenced and Nested Events.
 
 Alright then,  this time we're now going to make some custom level music.   For this example I'm going to be creating an event using the "Music Level Timeline" Event Default.
 
 You may be wondering,  "Why do we have a separate default for level music?".   As I went over in the [Mixer Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2b---mixer-overview),  level music is stored in a separate group bus in this project,  this group allows level music to get affected by the Pizzamart's muffle effect.
 
-Now,  I'm not going to go over all the steps we did in the last section again,  but just now that *this* is what our event is looking like right now.
+Now we're going to get a little funky with it I think,  I'm going to be making the Bloodsauce Dungeon music switch to a new song once you leave the shadowed rooms (dungeon_7 onwards).
 
-<img width="1056" height="383" alt="image" src="https://github.com/user-attachments/assets/42b66765-c833-4d5b-ab01-32098567b1b2" />
+To start,  we're going to open up the `music` event directory that comes with the banks, not our custom one.  Once in here we're going to open up the levels folder and find the event `dungeon`.
 
-Since this is level music,  I want to get a bit snazzy with it.   I'm going to apply a looping intro that disables after you leave the first room.
+<img width="281" height="154" alt="image" src="https://github.com/user-attachments/assets/decdddc7-0b78-4539-8b1e-779d23aa786e" />
 
-We're going to create a new loop region right before the main one.  The one we're making is a rather small one that'll loop the beginning drum beat of the song.
+With our custom level event open,  click drag the `dungeon` event into the timeline,  you should see it appear as a big yellow instrument
 
-https://github.com/user-attachments/assets/f0293961-1e0b-4d8f-a85f-578fcf5a2e87
+<img width="1091" height="537" alt="image" src="https://github.com/user-attachments/assets/597286b3-afe2-4557-af6a-b17af5d7c995" />
 
-Now that we have our intro loop,  we're going to give this loop region some conditions.  Specifically we're going to giving it the state condition set to 0.00.   Meaning that if the state goes above 0.00,  the loop region will stop and it'll allow the song to begin.
+As you can see in the image,  the `dungeon` event is now labelled as `#referenced`.  This means the event is being referenced by another event (obviously).   You can reference events from other banks as long as the GUIDs match up,  which is what we're doing with the dungeon event here.
 
-<img width="603" height="251" alt="image" src="https://github.com/user-attachments/assets/6ba4af45-75c2-40ca-a3fa-187b9b8c0be5" />
+From here, we're going to give the dungeon event a loop region and a magnet region.
 
-And here is how this is sounding in our editor now.
+<img width="783" height="251" alt="image" src="https://github.com/user-attachments/assets/47bf6dfc-6f77-4b8c-8742-0304c135e24f" />
 
-https://github.com/user-attachments/assets/219e7b32-3ab5-4da4-9cb1-93d73154004d
+Now that we have that done,  we're going to right click on the audio track and select "Add event instrument".
 
-Wonderful,  isn't it?
+<img width="1581" height="300" alt="image" src="https://github.com/user-attachments/assets/24427816-4ba8-4502-ab18-37c6a1a5912a" />
 
-Now all that's left is the matter of making it play in-game.   For the sake of our tutorial I'm going be to hijacking Bloodsauce Dungeon's music code and giving it state functionality,  as I have not prepared a custom level beforehand.
+What this has done is created a brand new nested event,  a nested event is like a referenced event but it's instead stored within the already existing event itself.  You can rename nested events but I shall elect not to for the sake of the tutorial.
+
+Double clicking on a referenced or nested event will bring you inside of them,  so we're going to do this and setup some custom music inside.
+
+<img width="1256" height="374" alt="image" src="https://github.com/user-attachments/assets/e725a2bc-b02a-4344-a988-c0950cdc48a2" />
+
+Now that we have our custom music inside,  lets return back to the main event and give it the same treatment as the `dungeon`.
+
+We're going to have to give the magnet regions some "state" parameter conditions in order for them to not be constantly switching.
+
+<img width="583" height="220" alt="image" src="https://github.com/user-attachments/assets/a6e6ea34-22d9-4627-8584-5489ea370a3d" />
+
+Now if we run the state parameter,  our song will be able to switch.
+
+https://github.com/user-attachments/assets/544c4a77-81ce-40c4-8f75-0d9b775c5543
+
+A little abrupt at the moment...  We can fix this by giving the magnet regions Transition Timelines,  you can give *any* region or transition markers a transition timeline by double clicking on them or right clicking them and then choosing "Add Transition Timeline"
+
+<img width="332" height="215" alt="image" src="https://github.com/user-attachments/assets/33176184-082c-427a-87f2-74f4267bd358" />
+
+The length a transition timeline is generated with is dependant on how zoomed in you are on the timeline,  but you can manually change the length by either right clicking the region and setting its length or by manually dragging the top of the timeline closer to the beginning.
+
+From here you can drag the outlined "tabs" of the audio track to create a timeline transition
+
+<img width="209" height="260" alt="image" src="https://github.com/user-attachments/assets/b4f472d5-953f-4b0e-a572-4a6a711f7b9a" />
+
+<img width="456" height="261" alt="image" src="https://github.com/user-attachments/assets/a1cb0daa-12b6-4330-ab5c-6c8c6a7bce9c" />
+
+You can also adjust the way that it'll cross-fade by dragging the small white points on the curves within the "Source" and "Destination" tracks.
+
+This is what I've ended up with.
+
+https://github.com/user-attachments/assets/ea5564dd-92b1-4a81-b966-3d148ffd7d0c
+
+A small unfortunate thing with referenced events is that they'll always restart from the beginning like as if the event got reset when you transition to them again,  but it's not too heavy a sacrifice for most usages of referenced events.
+
+Now then.  All that's left is the matter of making it play in-game.
 
 Having now opened the data.win in UNDERTALE Mod Tool,  we're going to navigate our way to the obj_music create code.  In here we can see how every level has its music set up,  in the case of Bloodsauce Dungeon,  you can see that there is no room state function declared.
 
@@ -119,18 +155,18 @@ Thankfully,  we can just cross reference what the other levels in here are doing
 
 basically what we're doing here is appending a function that checks the room and sets a variable depending on the room you're in.
 
-In our case we're setting the local `s` variable to 0 if you're in dungeon_1,  and setting it to 1 when you leave the room.   This will allow our music to work as intended.
+In our case we're setting the local `s` variable to 0 if you're in `dungeon_1` or `dungeon_6`,  and setting it to 1 upon entering `dungeon_7`, This will allow our music to work as intended.
 
 In the end,  this is what our newly added code looks like.
 
-<img width="901" height="269" alt="image" src="https://github.com/user-attachments/assets/ee2762bc-32f0-475b-a88b-72b7914796c1" />
+<img width="857" height="284" alt="image" src="https://github.com/user-attachments/assets/9eb64860-b90f-4978-80c0-3a381058f2c9" />
 
 ***
 ## 3b.C - Escape Music
 
 It's mostly the same principles as before but with some extra steps taken.
 
-Escape music in this mod uses two local parameters,  "state",  which controls whether you're in the escape or Lap 2,  and "escapestate",  which does nothing more than set the music to the pinch section when the escape timer hits 1:00 remaining.
+Escape music in this mod uses two local parameters,  "state",  which controls whether you're in the escape or Lap 2,  and "escapestate",  which does nothing more than set the music to the pinch section when the escape timer hits 1:01 remaining (I'm pretty sure it's meant to actually get set a 1:00 but they biffed it).
 
 For example,  this is what It's Pizza Time looks like in the original events.
 
@@ -299,5 +335,22 @@ These dictate what extra bells and whistles are enabled with FMOD when the game 
 Simply add a comma and `Value_1` after it,  and then return to the top and change both flags to be `UnknownEnum.Value_1`.
 
 With this,  we can now edit sound effects in real time.
-***
 
+***
+# 3d - The Test Run.
+
+It's time to finally open the game and see if our custom audio is working.
+
+If you're still hanging around in UNDERTALE Mod Tool with the data.win open,  you can press F5 to do a test run of the current modded data.win,  although this *will* require you to rename the game's executable file to `Pizza-Tower-Plus-Mod.exe`.
+
+Our sign for if the original banks are properly loaded is the disclaimer and SRB2 "Pure Fat" opening having sound,  our sign for our mod will be the new title music and mach sfx.
+
+https://github.com/user-attachments/assets/550754ca-2bfa-44a5-83d3-cfd8c92f342c
+
+We've done it,  our music and sounds are working...  But they're rather loud (atleast in comparison to the base game sound effects) right?  This is where having Live Update enabled comes in handy.  In FMOD Studio,  while the game is still running,  press F5 or click on the button at the bottom right of your window that proclaims "Live Update Off".
+
+> Small warning,  enabling Live Update while running both the modded and base game banks can have some unintended side effects (such as some sounds stopping playback),  so it's recommended to also run the banks that get built outside of the EX folder alongside it for testing purposes.  Just make sure to not package those in with your mod.
+
+https://github.com/user-attachments/assets/8ee32eae-2d6f-4b09-b29e-d10eafa496b7
+
+As you can see in my clip,  Live Update is a very useful tool for mixing.  Only requiring a restart if you need to change out banks or create new events.
