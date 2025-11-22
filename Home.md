@@ -3,7 +3,7 @@
 
 In order to use the project, you'll need the following three applications downloaded.
 * [FMOD Studio (Obviously)](https://www.fmod.com/download) (Check the README or Setup 1a)
-* [FMOD Bank Tools](https://github.com/Wouldubeinta/Fmod-Bank-Tools/releases/) (Check the Readme or Setup 1b)
+* [FMOD Bank Tools](https://github.com/Wouldubeinta/Fmod-Bank-Tools/releases/) (Check the README or Setup 1b)
 * [UNDERTALE Mod Tool](https://github.com/UnderminersTeam/UndertaleModTool/releases)
 
 # Glossary
