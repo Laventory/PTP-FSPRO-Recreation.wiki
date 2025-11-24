@@ -1,4 +1,3 @@
-
 # Getting Started
 
 In order to use the project, you'll need the following three applications downloaded.
@@ -7,7 +6,7 @@ In order to use the project, you'll need the following three applications downlo
 * [UNDERTALE Mod Tool](https://github.com/UnderminersTeam/UndertaleModTool/releases)
 
 # Glossary
-In this wiki I'll be going over a few key things.  Each step listed here will link to its page,  or use the navigation tabs on the right instead.
+In this wiki I'll be going over a few key things.  Each step listed here will link to its page, or use the navigation tabs on the right instead.
 
 * [1 - Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup)
 * * [1a - Installing FMOD](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/1.-Setup#1a---installing-fmod)
