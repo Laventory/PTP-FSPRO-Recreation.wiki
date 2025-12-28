@@ -89,7 +89,7 @@ Firstly, where our event browser was once standing is now our Routing tab.  Rout
 
 * * * * `/(Inverse)JohnFade`  --  These groups contain the main non-level songs (JohnFade) and the Pillar John ambience (InverseJohnFade).  The audio of these two groups is controlled by the "pillarfade" parameter, fading Meatophobia in and out depending on if Pillar John is on screen.  The "pillarfade" parameter has a seek speed, which means that when it's set to 0 or 1, instead of setting immediately, it'll slowly raise from one number to the other.
 
-* * * * * `/stuff that can be pitch shifted`  --  This contains all the level music events, this group is ironically not used for pitch shifting, but instead controls the muffle effect heard when entering Pizzamarts thanks to the parameter "inmart".
+* * * * * `/stuff that can be pitch shifted`  --  This contains all the level music events, this group is ironically not used for pitch shifting, but instead controls the muffle effect heard when entering PizzaMarts thanks to the parameter "inmart".
 
 * * `/SFX`  --  The main catch-all group for any sound events, the only sounds in this group by themselves are the pause menu sound effects.  Controlled by the "sfxvol" parameter.
 
@@ -98,3 +98,18 @@ Firstly, where our event browser was once standing is now our Routing tab.  Rout
 * * * * `/(Inverse)PizzafaceFade`  --  Just like the JohnFade groups, this one contains all the normal sound effects (PizzafaceFade) and Pizzaface's moving sounds (InversePizzafaceFace).   Controlled by the "pizzafaceattuation" parameter, this parameter will apply a slight muffle effect on the sound effects and lower the volume of the `Music` group.
 
 Ideally you should not have to touch anything relating to the mixing itself, outside of routing new events made without using the Event Defaults I've already setup in the `--DEFAULTS` folder.
+
+Side note about the `stuff that can be pitch shifted` mixer bus, the `3-EQ` that controls the muffler effect when inside a PizzaMart is incorrectly set to a constant -7db on its Mid ranges.
+
+<img width="1230" height="232" alt="image" src="https://github.com/user-attachments/assets/3d44b4b8-4ae4-47a6-af8e-4726ca387631" />
+
+You can fix this by right clicking the beginning point of the curve and using the edit function to set it to 0db instead of -7db,  I've already given it a proper curve so you won't need to mess with that outside of lifting the initial value.
+
+<img width="230" height="207" alt="image" src="https://github.com/user-attachments/assets/f83338d0-ab0a-4f3d-9d9c-877d4ac49e57" />
+
+
+
+
+<img width="222" height="166" alt="image" src="https://github.com/user-attachments/assets/8e97d006-1ae1-4fcd-814f-868ee77274df" />
+
+<img width="379" height="199" alt="image" src="https://github.com/user-attachments/assets/bef25e75-a9ae-40f3-af8d-92db46d29883" />
