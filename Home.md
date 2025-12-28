@@ -25,5 +25,3 @@ In this wiki I'll be going over a few key things.  Each step listed here will li
 * * * 3b.D - Sound Effects
 * * 3c - Building and Loading Banks
 * * 3d - The Test Run
-
-* 4 - Oddities within the Original Banks
