@@ -19,6 +19,7 @@ In this wiki I'll be going over a few key things.  Each step listed here will li
 * [2 - Editor Guide](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide)
 * * [2a - Timeline and Parameter Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2a---timeline-and-parameter-overview)
 * * [2b - Mixer Overview](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2b---mixer-overview)
+* * * [2b.A - Why does level music sound like that in-game](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/2-%E2%80%90-Editor-Guide#2ba---why-does-level-music-sound-like-that-in-game)
 
 * [3 - Creating, Building and Loading Custom Banks](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/3-%E2%80%90-Creating-New-Events-and-Building-&-Loading-Custom-Banks)
 * * [3a - Project Setup](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/3-%E2%80%90-Creating-New-Events-and-Building-&-Loading-Custom-Banks#3a---project-setup)
