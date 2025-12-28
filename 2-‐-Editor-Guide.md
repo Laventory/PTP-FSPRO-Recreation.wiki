@@ -99,7 +99,7 @@ Firstly, where our event browser was once standing is now our Routing tab.  Rout
 
 Ideally you should not have to touch anything relating to the mixing itself, outside of routing new events made without using the Event Defaults I've already setup in the `--DEFAULTS` folder.
 
-### 2b.A Why does level music sound like that in-game?
+### 2b.A - Why does level music sound like that in-game?
 
 Within the `stuff that can be pitch shifted` mixer bus, the `3-EQ` that controls the muffling effect when inside of a PizzaMart is incorrectly set to a constant -7db on its Mid ranges.
 
