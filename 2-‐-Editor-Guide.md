@@ -3,7 +3,7 @@
 
 This right here?  This is the beautiful FMOD Studio Event Editor interface.  You better get used to it, as this is the screen we'll be looking at for a while.
 
-The dock on the left is our Event Browser.  We kind of went through a quick navigation crash course in the setup guide, but to explain in short:  events are the actual audio timelines in which FMOD plays back in-game.  In our ideal world, we'll be making brand new folders and events to co-exist with the already existing base game ones in the "music" and "sfx" folders.
+The dock on the left is our Event Browser.  To explain it in short,  events are the actual audio timelines in which FMOD plays back in-game.  In our ideal world, we'll be making brand new folders and events to co-exist with the already existing base game ones in the "music" and "sfx" folders.
 
 Clicking at the small tabs at the top of the Event Browser dock allows us to see the Banks and Assets (our audio files).
 
