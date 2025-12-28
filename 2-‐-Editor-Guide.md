@@ -106,10 +106,7 @@ Side note about the `stuff that can be pitch shifted` mixer bus, the `3-EQ` that
 You can fix this by right clicking the beginning point of the curve and using the edit function to set it to 0db instead of -7db,  I've already given it a proper curve so you won't need to mess with that outside of lifting the initial value.
 
 <img width="230" height="207" alt="image" src="https://github.com/user-attachments/assets/f83338d0-ab0a-4f3d-9d9c-877d4ac49e57" />
-
-
-
-
+<br><br>
 <img width="222" height="166" alt="image" src="https://github.com/user-attachments/assets/8e97d006-1ae1-4fcd-814f-868ee77274df" />
-
+<br><br>
 <img width="379" height="199" alt="image" src="https://github.com/user-attachments/assets/bef25e75-a9ae-40f3-af8d-92db46d29883" />
