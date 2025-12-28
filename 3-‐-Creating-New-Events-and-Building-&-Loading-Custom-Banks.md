@@ -354,3 +354,6 @@ We've done it, our music and sounds are working...  But they're rather loud (at 
 https://github.com/user-attachments/assets/8ee32eae-2d6f-4b09-b29e-d10eafa496b7
 
 As you can see in my clip, Live Update is a very useful tool for mixing.  A restart is only required if you need to change out banks or create new events.
+
+Our final clip and showcase is below,  click on the image to load the video in Youtube!
+[<img width="787" height="415" alt="image" src="https://github.com/user-attachments/assets/6e0e5d3f-f3bb-422d-a118-3090fce59135" />](https://youtu.be/2WAkE3ZN42M)
