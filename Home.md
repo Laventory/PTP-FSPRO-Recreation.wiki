@@ -1,3 +1,7 @@
+This wiki is written to act as a tutorial on how to set-up and use FMOD Studio alongside implementing banks and events in-game.   Even if you're well aware of how to work FMOD Studio,  I'd still recommend atleast reading though [Page #3](https://github.com/Laventory/PTP-FSPRO-Recreation/wiki/3-%E2%80%90-Creating-New-Events-and-Building-&-Loading-Custom-Banks-%5BWIP%5D).
+
+In the event you want to learn more or take a more in-depth read up on FMOD Studio,  I recommend taking a read through of the [FMOD Studio Documentation](https://www.fmod.com/docs/2.02/studio/welcome-to-fmod-studio.html).
+
 # Getting Started
 
 In order to use the project, you'll need the following three applications downloaded.
