@@ -101,7 +101,7 @@ Ideally you should not have to touch anything relating to the mixing itself, out
 
 Side note about the `stuff that can be pitch shifted` mixer bus, the `3-EQ` that controls the muffler effect when inside a PizzaMart is incorrectly set to a constant -7db on its Mid ranges.
 
-<img width="1230" height="232" alt="image" src="https://github.com/user-attachments/assets/3d44b4b8-4ae4-47a6-af8e-4726ca387631" />
+<img width="923" height="174" alt="image" src="https://github.com/user-attachments/assets/3d44b4b8-4ae4-47a6-af8e-4726ca387631" />
 
 You can fix this by right clicking the beginning point of the curve and using the edit function to set it to 0db instead of -7db,  I've already given it a proper curve so you won't need to mess with that outside of lifting the initial value.
 
